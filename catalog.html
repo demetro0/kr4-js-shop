@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+ <head>
+  <title>Каталог — ShopProject</title>
+  <meta name="description" content="Каталог электроники с поиском, фильтрами и сортировкой."/>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#123b63"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/responsive.css" rel="stylesheet"/>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/catalog.js"></script>
+  <script defer src="js/validation.js"></script>
+  <script defer src="js/main.js"></script>
+ </head>
+ <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="site-header">
+   <div class="site-header__inner">
+    <a aria-label="ShopProject — главная" class="site-logo" href="index.html">ShopProject</a>
+    <button aria-controls="primary-navigation" aria-expanded="false" class="menu-toggle" type="button">Меню <span aria-hidden="true">☰</span></button>
+    <nav aria-label="Основная навигация" class="site-nav" id="primary-navigation">
+     <ul class="site-nav__list">
+      <li><a href="index.html">Главная</a></li>
+      <li><a aria-current="page" href="catalog.html">Каталог</a></li>
+      <li><a href="product.html">Товар</a></li>
+      <li><a href="order.html">Оформить заказ</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a class="cart-link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
+      <li><button aria-pressed="false" class="theme-toggle" data-theme-toggle type="button">◐ Тёмная тема</button></li>
+     </ul>
+    </nav>
+   </div>
+  </header>
+  <main class="container page-main" id="main">
+   <nav aria-label="Хлебные крошки" class="breadcrumbs">
+    <a href="index.html">Главная</a><span aria-current="page">Каталог</span>
+   </nav>
+   <header class="page-heading">
+    <p class="eyebrow">Ассортимент</p>
+    <h1>Каталог товаров</h1>
+    <p>Найдите нужный товар по названию, категории и цене.</p>
+   </header>
+   <div class="catalog-layout">
+    <aside aria-labelledby="filter-title" class="catalog-filters">
+     <h2 id="filter-title">Фильтры</h2>
+     <form class="filters-form" id="filters-form">
+      <label for="product-search">Поиск по названию</label>
+      <input class="catalog-search" id="product-search" name="search" type="search" placeholder="Например, наушники" autocomplete="off"/>
+      <fieldset>
+       <legend>Категория</legend>
+       <select id="category-filter" name="category">
+        <option value="all">Все категории</option>
+        <option value="audio">Аудиотехника</option>
+        <option value="wearables">Умные устройства</option>
+        <option value="photo">Фото и видео</option>
+        <option value="accessories">Аксессуары</option>
+       </select>
+      </fieldset>
+      <fieldset>
+       <legend>Цена, ₽</legend>
+       <label for="price-from">От</label>
+       <input id="price-from" inputmode="numeric" min="0" name="minPrice" placeholder="0" type="number"/>
+       <label for="price-to">До</label>
+       <input id="price-to" inputmode="numeric" min="0" name="maxPrice" placeholder="Без ограничения" type="number"/>
+      </fieldset>
+      <label class="check-label" for="available-only"><input id="available-only" name="availableOnly" type="checkbox"/>Только в наличии</label>
+      <button class="button button--secondary" id="reset-filters" type="reset">Сбросить фильтры</button>
+     </form>
+    </aside>
+    <section aria-labelledby="catalog-products-title" class="catalog-products">
+     <div class="catalog-toolbar">
+      <h2 id="catalog-products-title">Все товары</h2>
+      <label for="sort-products">Сортировка</label>
+      <select id="sort-products" aria-label="Сортировка товаров">
+       <option value="default">По умолчанию</option>
+       <option value="price-asc">Сначала дешевле</option>
+       <option value="price-desc">Сначала дороже</option>
+       <option value="title-asc">По названию</option>
+      </select>
+     </div>
+     <p aria-live="polite" class="results-count" id="results-count">Найдено товаров: 10</p>
+     <div aria-live="polite" class="products-grid" id="catalog-grid"></div>
+     <div class="empty-state" hidden id="empty-state">
+      <h3>Ничего не найдено</h3>
+      <p>Попробуйте изменить поисковый запрос или параметры фильтрации.</p>
+      <button class="button button--secondary" id="empty-reset" type="button">Показать все товары</button>
+     </div>
+    </section>
+   </div>
+  </main>
+  <footer class="site-footer">
+   <div class="container footer-inner">
+    <p>© 2026 ShopProject. Учебный проект.</p>
+    <p>Дисциплина: «Фронтенд и бэкенд разработка»</p>
+    <a href="contacts.html">Связаться с нами</a>
+   </div>
+  </footer>
+ </body>
+</html>
